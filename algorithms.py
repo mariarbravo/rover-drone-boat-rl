@@ -2,6 +2,8 @@
 This file will contain implementations of each algorithm/agent type.
 '''
 import random
+import numpy as np
+
 #added again for testing before the q learning or appql agents are done
 class RandomAgent:
   def __str__(self):
@@ -9,17 +11,25 @@ class RandomAgent:
   def getMove(self, problem):
     moves = problem.getLegalMoves()
     return moves[random.randrange(len(moves))]
-  
+
+#note, q learning algorithm is inspired on the textbook about Reinforcment Learning from the BARTO AND SUTTON Section 6.5 page 131 in my edition  
 class QLearning:
   def __str__(self):
     return "Q-Learning Agent"
   
-  def __init__(self, epsilon = 0, alpha = 0, gamma = 0, epsdecay = 0, alpdecay = 0):
+  def __init__(self, problem, epsilon = 0, alpha = 0, gamma = 0, epsdecay = 0, alpdecay = 0):
     self.alpha = alpha
     self.epsilon = epsilon
     self.gamma = gamma
     self.epsdecay = epsdecay
     self.alpdecay = alpdecay
+    #initialize q values table Q(s,a) with 0s, satisfying the terminal state requirement 
+    self.actions = problem.getLegalMoves()
+    #state, 18 actions
+    self.qtable = np.zeros((problem.getRows()*problem.getColumns(),len(self.actions)))
+
+
+
 
   
   # Q learning needs the followig variables:
@@ -32,23 +42,57 @@ class QLearning:
       epsilon ?
 
   '''
+  #def randomMove(self, problem):
+  #moves = problem.getLegalMoves()
+  #return moves[random.randrange(len(moves))]
+
   def getMove(self, problem):
-    actions = problem.getLegalMoves()
     #use epsilon here for this 
-#return moves[random.randrange(len(moves))]
-  
-  def calculateQVal(self, problem):
-    actions = problem.getLegalMoves()
-    state = problem.currentIndex
-    # location after moving
-    # sprime = problem.currentIndex
-    # reward = problem.rewar
+    #explore
+    if random.random() < self.epsilon:
+      return self.actions[random.randrange(len(self.actions))]
+    #do the smart thing
+    #else:
+     #return idk yet
+       
+       
+   #Q(S,A) = Q(S,A)+alpha [R+γmaxa Q(Sprime,a) − Q(S,A)]
+  def calculateQVal(self, problem, R, SP, A, S, qsa, q):
+    maxa = np.max(q[SP])
+    return qsa + self.alpha * (R + self.gamma * maxa - qsa)
 
-  #def decayEpsilon(self):
+  def decayEpsilon(self):
+    self.epsilon = self.epsilon * self.epsdecay
 
-#def decayAlpha(self):
 
-  
+  def decayAlpha(self):
+    self.alpha = self.alpha * self.alpdecay
+
+#algorithm for every episode
+#act randomly ε of the time
+  def episode(self, problem):
+    #initialize s
+    state = problem.start
+    while not problem.gameOver():
+      #epsion greedy policy
+      move = self.getMove(problem)
+      #the possible actions are an angle and a speed but for q learning i need one int, so index will be used as the action number
+      action = self.actions.index(move)
+      #decay epsilon after move
+      self.decayEpsilon()
+      #observe reward
+      rewardForAction = problem.getReward()
+      #observe s prime (next state), location after move
+      sprime = problem.getIndex()
+      #Q(S,A) = Q(S,A)+alpha [sR+γmaxa Q(Sprime,a) − Q(S,A)]
+      qsa = self.qtable[state,action]
+      self.qtable[state,action] = self.calculateQVal(rewardForAction, sprime, action, state, qsa, self.qtable)
+      #
+      
+    
+
+  # def train(numberofep: 0):
+
 
 ''' LATER ON PART
 class ApproxQLearning:

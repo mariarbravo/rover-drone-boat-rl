@@ -267,3 +267,16 @@ def SimulationRover(rover, agent):
         agentMove = agent.getMove(rover)
         rover.actuallyMove(agentMove)
         rover.showWorld()
+
+    #getter method for rows attribute to use in algorithms.py to calculate the number of states
+def getRows(self):
+    return self.rows
+
+#getter method for columns attribute
+def getColumns(self):
+    return self.columns
+# getter method for reward for algorithms.py
+def getReward(self):
+    return self.reward
+def getIndex(self):
+    return self.currentIndex
