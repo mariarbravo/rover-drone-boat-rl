@@ -28,9 +28,6 @@ class QLearning:
     #state, 18 actions
     self.qtable = np.zeros((problem.getRows()*problem.getColumns(),len(self.actions)))
 
-
-
-
   
   # Q learning needs the followig variables:
   ''' a action -> actual move to take
@@ -76,6 +73,7 @@ class QLearning:
     while not problem.gameOver():
       #epsion greedy policy
       move = self.getMove(problem)
+      problem.actuallyMove(move)
       #the possible actions are an angle and a speed but for q learning i need one int, so index will be used as the action number
       action = self.actions.index(move)
       #decay epsilon after move
