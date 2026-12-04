@@ -129,8 +129,22 @@ class Vehicle:
         else:
             self.reward = - 1
         self.totalReward = self.totalReward + self.reward
-    #def 
+
+        #getter method for rows attribute to use in algorithms.py to calculate the number of states
+    def getRows(self):
+        return self.rows
+
+    #getter method for columns attribute
+    def getColumns(self):
+        return self.columns
+    # getter method for reward for algorithms.py
+    def getReward(self):
+        return self.reward
+    def getIndex(self):
+        return self.currentIndex
+
 #types of vehicles
+
 
 class Rover(Vehicle):
     #colors for plotting, each vehicle is different because it is prettier that way
@@ -268,15 +282,3 @@ def SimulationRover(rover, agent):
         rover.actuallyMove(agentMove)
         rover.showWorld()
 
-    #getter method for rows attribute to use in algorithms.py to calculate the number of states
-def getRows(self):
-    return self.rows
-
-#getter method for columns attribute
-def getColumns(self):
-    return self.columns
-# getter method for reward for algorithms.py
-def getReward(self):
-    return self.reward
-def getIndex(self):
-    return self.currentIndex

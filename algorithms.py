@@ -28,9 +28,6 @@ class QLearning:
     #state, 18 actions
     self.qtable = np.zeros((problem.getRows()*problem.getColumns(),len(self.actions)))
 
-
-
-
   
   # Q learning needs the followig variables:
   ''' a action -> actual move to take
@@ -57,7 +54,7 @@ class QLearning:
        
        
    #Q(S,A) = Q(S,A)+alpha [R+γmaxa Q(Sprime,a) − Q(S,A)]
-  def calculateQVal(self, problem, R, SP, A, S, qsa, q):
+  def calculateQVal(self, R, SP, A, S, qsa, q):
     maxa = np.max(q[SP])
     return qsa + self.alpha * (R + self.gamma * maxa - qsa)
 
@@ -76,6 +73,7 @@ class QLearning:
     while not problem.gameOver():
       #epsion greedy policy
       move = self.getMove(problem)
+      problem.actuallyMove(move)
       #the possible actions are an angle and a speed but for q learning i need one int, so index will be used as the action number
       action = self.actions.index(move)
       #decay epsilon after move
@@ -87,7 +85,9 @@ class QLearning:
       #Q(S,A) = Q(S,A)+alpha [sR+γmaxa Q(Sprime,a) − Q(S,A)]
       qsa = self.qtable[state,action]
       self.qtable[state,action] = self.calculateQVal(rewardForAction, sprime, action, state, qsa, self.qtable)
-      #
+      #S= SPRIME
+      state = sprime
+
       
     
 
