@@ -98,7 +98,10 @@ class Vehicle:
         #addn the reward everytime move function is called
         self.giveReward()
 
+    #FUNCTION IS NOW CALLED IN THE WHILE LOOP FOR SIMULATIONS TO SHOW THE ACTIONS MADE BY AGENT NOT ONLY THE END STATE
     def showWorld(self):
+        #delete the prevous drawing
+        plt.cla()
         x = self.centers[:,0]
         y = self.centers[:,1]
         #scatter plot with all of the centers in the hex grid
@@ -113,7 +116,10 @@ class Vehicle:
         plt.plot(pathx,pathy,color=self.color)
         #add the total reward at the end
         plt.title(self.type + " Total Reward: " + str(self.totalReward))
-        plt.show()
+        if self.gotToGoal():
+            plt.pause(3) #pause for 3 seconds to make sure that viewer can see what was the terminal state
+        else:
+            plt.pause(.1)#.1 seconds per movement to allow viewer to see what action was taken
 
     #each step costs -1
     #getting to the goal gives 100
@@ -241,22 +247,23 @@ def pickStartAndGoal(centers,rows,cols, randomNum):
     goal = randomNum.choice(possibleGoals)
     return int(start), int(goal)
 
-
+#MODIFIED SIMULATION FUNCTIONS TO DO PROFESSOR'S ADVICE
+#SHOW WHAT THE AGENT IS DOING
 #simulations for demo to call of each kind of vehicle
 def SimulationDrone(drone, agent):
     while not drone.gameOver():
         agentMove = agent.getMove(drone)
         drone.actuallyMove(agentMove)
-    drone.showWorld()
-
+        drone.showWorld()
+    
 def SimulationBoat(boat, agent):
     while not boat.gameOver():
         agentMove = agent.getMove(boat)
         boat.actuallyMove(agentMove)
-    boat.showWorld()
+        boat.showWorld()
 
 def SimulationRover(rover, agent):
     while not rover.gameOver():
         agentMove = agent.getMove(rover)
         rover.actuallyMove(agentMove)
-    rover.showWorld()
+        rover.showWorld()
