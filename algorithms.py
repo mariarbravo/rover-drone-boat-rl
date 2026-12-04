@@ -57,7 +57,7 @@ class QLearning:
        
        
    #Q(S,A) = Q(S,A)+alpha [R+γmaxa Q(Sprime,a) − Q(S,A)]
-  def calculateQVal(self, problem, R, SP, A, S, qsa, q):
+  def calculateQVal(self, R, SP, A, S, qsa, q):
     maxa = np.max(q[SP])
     return qsa + self.alpha * (R + self.gamma * maxa - qsa)
 
