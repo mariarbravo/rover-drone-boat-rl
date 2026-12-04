@@ -85,7 +85,9 @@ class QLearning:
       #Q(S,A) = Q(S,A)+alpha [sR+γmaxa Q(Sprime,a) − Q(S,A)]
       qsa = self.qtable[state,action]
       self.qtable[state,action] = self.calculateQVal(rewardForAction, sprime, action, state, qsa, self.qtable)
-      #
+      #S= SPRIME
+      state = sprime
+
       
     
 
