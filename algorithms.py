@@ -49,8 +49,15 @@ class QLearning:
     if random.random() < self.epsilon:
       return self.actions[random.randrange(len(self.actions))]
     #do the smart thing
-    #else:
-     #return idk yet
+    else:
+      #get the highest score action for the state
+      state = problem.getIndex()
+      qvaluesforstate = self.qtable[state]
+      highestqval = np.max(qvaluesforstate)
+      #checks to see if there are other things numbers with the max tq value to use random tie breaker if it is the case
+      maxindices = np.flatnonzero(highestqval == qvaluesforstate)
+      return self.actions[random.choice(maxindices)]
+    
        
        
    #Q(S,A) = Q(S,A)+alpha [R+γmaxa Q(Sprime,a) − Q(S,A)]
