@@ -36,7 +36,7 @@ class QLearning:
       r reward -> reward gotten for move
       alpha
       gamma
-      epsilon ?
+      epsilon 
 
   '''
   #def randomMove(self, problem):
@@ -74,13 +74,15 @@ class QLearning:
 
 #algorithm for every episode
 #act randomly ε of the time
-  def episode(self, problem):
+  def episode(self, problem, show =0,title ="default",steptime =0.00001,showtime =0.001):
     #initialize s
     state = problem.start
     while not problem.gameOver():
       #epsion greedy policy
       move = self.getMove(problem)
       problem.actuallyMove(move)
+      if show == 1:
+        problem.showWorld(title,steptime,showtime)
       #the possible actions are an angle and a speed but for q learning i need one int, so index will be used as the action number
       action = self.actions.index(move)
       #decay epsilon after move
@@ -98,7 +100,16 @@ class QLearning:
       
     
 
-  # def train(numberofep: 0):
+  def train(self, problem, numberofep= 0,show =0, steptime =0.0000001,showtime = 0.000001):
+    for ep in range(numberofep):
+      #reset the world before the next run
+      problem.reset()
+      self.episode(problem,show, " TRAINING", steptime, showtime)
+      self.decayAlpha()
+      self.decayEpsilon()
+      
+    
+
 
 
 ''' LATER ON PART

@@ -99,7 +99,7 @@ class Vehicle:
         self.giveReward()
 
     #FUNCTION IS NOW CALLED IN THE WHILE LOOP FOR SIMULATIONS TO SHOW THE ACTIONS MADE BY AGENT NOT ONLY THE END STATE
-    def showWorld(self):
+    def showWorld(self, title="Default",steptime =.0000001, showtime=0):
         #delete the prevous drawing
         plt.cla()
         x = self.centers[:,0]
@@ -115,11 +115,11 @@ class Vehicle:
         pathy=path[:,1]
         plt.plot(pathx,pathy,color=self.color)
         #add the total reward at the end
-        plt.title(self.type + " Total Reward: " + str(self.totalReward))
+        plt.title(self.type + " Total Reward: " + str(self.totalReward) + title)
         if self.gotToGoal():
-            plt.pause(3) #pause for 3 seconds to make sure that viewer can see what was the terminal state
+            plt.pause(showtime) #pause for custom time to make sure that viewer can see what was the terminal state
         else:
-            plt.pause(.1)#.1 seconds per movement to allow viewer to see what action was taken
+            plt.pause(steptime)# pause for custom time per movement to allow viewer to see what action was taken
 
     #each step costs -1
     #getting to the goal gives 100
