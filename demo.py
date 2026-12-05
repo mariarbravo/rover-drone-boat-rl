@@ -13,7 +13,28 @@ meaningful behavior. If your problem is chess playing, for example, you might sh
 algorithm and one player uses another. If your problem is snake, you might show game long enough for the player to eat two apples or die
 (whichever comes first).
 '''
+#  def __init__(self, problem, epsilon = 0, alpha = 0, gamma = 0, epsdecay = 0, alpdecay = 0):
 
-demoGame = prb.SimulationDrone(prb.Drone(),alg.RandomAgent())
-demoGame = prb.SimulationBoat(prb.Boat(),alg.RandomAgent())
-demoGame = prb.SimulationRover(prb.Rover(),alg.RandomAgent())
+#demoGame = prb.SimulationDrone(prb.Drone(),alg.RandomAgent())
+#demoGame = prb.SimulationBoat(prb.Boat(),alg.RandomAgent())
+#demoGame = prb.SimulationRover(prb.Rover(),alg.RandomAgent())
+
+def demoQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay):
+  print("Creating agent")
+  agent = alg.QLearning(vehicle, epsilon, alpha, gamma, epsdecay, alpdecay)
+  print("Training agent")
+  agent.train(vehicle, episodes,0,.00000000000000001,.00000000000001)
+  print("TRAINED EPISODE")
+  #reset the world(train already does that after each episode but after it is done trainig nothing does it for it so the last gane is over and the state is the terminal condition already)
+  vehicle.reset()
+  agent.episode(vehicle, 1," FINAL",.01,10)
+  print("Final happened")
+  
+demo = demoQlearning(prb.Drone(),10,.99,.99,.99,.99,.99)
+demo = demoQlearning(prb.Drone(),100,.99,.99,.99,.99,.99)
+demo = demoQlearning(prb.Drone(),1000,.99,.99,.99,.99,.99)
+demo = demoQlearning(prb.Drone(),1000,.99,.99,.99,.99,.99)
+
+
+
+
