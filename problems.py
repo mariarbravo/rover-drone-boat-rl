@@ -8,12 +8,15 @@ import cv2
 
 class Vehicle:
     #create a world for any kind of vehicle when an instance of the class is created so all the other functions can work and not crash if called without having to manually create the world first
-    def __init__(self,rows=10, columns=10,seed=0, maxSteps=100,disturbancestrength=2):
+    #implemented professor's recommendation of adding randomness to the movement 
+    #when movement randomness is 0 the environmnent is deterministic but if it is not it becomes stochastic
+    def __init__(self, movementrandomness, rows=10, columns=10,seed=0, maxSteps=100,disturbancestrength=2):
         self.rows = rows
         self.columns = columns
         self.seed = seed
         self.maxSteps =maxSteps
         self.disturbancestrength = disturbancestrength
+        self.movementrandomness = movementrandomness
         #create the hex grid calling the function
         self.centers = makeHexGrid(rows,columns)
         #random number generator is created once, and there is a seed to be able to create different maps later on when wanting to test
@@ -25,6 +28,7 @@ class Vehicle:
     #defined here for parent class vehicle so it does not crash, each diffrent kind of vehicle has its own environment
     def buildSpecificEnvironment(self):
         self.environment = None
+
 
     #take the vehicle back to the start
     def reset(self):
@@ -87,7 +91,7 @@ class Vehicle:
     def actuallyMove(self, moveChosen):
         speed, angle = moveChosen
         intended = self.intendedMove(speed, angle)
-        actualMove = intended + self.disturbance(intended)
+        actualMove = intended + self.disturbance(intended) 
         movedPosition = self.currentLocation + actualMove
         self.currentIndex = int(findClosestHexCenter(movedPosition, self.centers))
         #look for the exact center of the hex for the index to start the next move from there 
@@ -152,15 +156,18 @@ class Rover(Vehicle):
     color = "black"
     background = "tan"
     type = "Rover"
+    
 
     def buildSpecificEnvironment(self):
         self.environment = makeScalarField(self.rows, self.columns, self.randomNum)
     #add terrain disturbance (hills)
     #the rover has a scalar field so it cannot just be added so the environment will be transformed into a slow down for the intended move, in this case 60% because it is close to 2/3 and in the worst case scenario where the height is 1 if the drover chooses max speed 3 it will still move 1
     def disturbance(self, intended):
+        #make the randomness 1/2 that way 
+        randomvar = (self.randomNum.random() * 2 - 1) * self.movementrandomness/2  + 1 #linear rescaling again for pos and neg
         #max -60% but depends on the scalar disturbance (0-1) * intended 
         #i did not add the mutliplier to the formula beacuse I want it to be able to at least move one
-        calulateSlowDownFromSlope= -.60 * self.environment[self.currentIndex] * intended 
+        calulateSlowDownFromSlope= -.60 * self.environment[self.currentIndex] * intended *(randomvar)
         return calulateSlowDownFromSlope
 
 class Drone(Vehicle):
@@ -174,8 +181,9 @@ class Drone(Vehicle):
     #add air disturbance(vector forces acting on the drone)
     #the disturbance function is used to send the conditions to actuallyMove() function so it can add it to the intended move and get the actual move that will happen
     def disturbance(self,intended):
+        randomvar = (self.randomNum.random() * 2 - 1) * self.movementrandomness  + 1 #linear rescaling again for pos and neg
         #disturbcance will be increased as professor suggested, in some cases the snap back would cause the disturbane to not affect anything
-        return self.environment[self.currentIndex] * self.disturbancestrength
+        return self.environment[self.currentIndex] * self.disturbancestrength * randomvar
     
 
 class Boat(Vehicle):
@@ -191,8 +199,9 @@ class Boat(Vehicle):
         self.environment = combineFields(water, wind)
     #add air disturbance and water disturbance with the combined field of vectors
     def disturbance(self,intended):
+        randomvar = (self.randomNum.random() * 2 - 1) * self.movementrandomness  + 1 #linear rescaling again for pos and neg
         #now disturbance can be increased and can be used for comparisons.py
-        return self.environment[self.currentIndex] * self.disturbancestrength
+        return self.environment[self.currentIndex] * self.disturbancestrength*randomvar
 
         
     #this creates a hex grid for the simulation and takes as input how many rows are needed and how many columns
