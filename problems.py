@@ -211,31 +211,49 @@ def findClosestHexCenter(position, centers):
     return np.argmin(distances)
 
 
-#this function is for the rover, the scalar field determines the height of the terrain
+def blurFunction(field,blur):
+  #the terrain gets smooth through a gaussian blur so that the terrain is more cohessive and actually is an average of the terrain around it
+    smooth = cv2.GaussianBlur(field,(blur,blur),0)
+    return smooth
+    
+#makes it so the highest point is 1 and the lowest is 0 so each grid has the same scale
+def normalizeFunction(smooth):
+    return (smooth - smooth.min())/(smooth.max()-smooth.min())
+
+
 #keeping the blur the same for all iterations but this can be changed later on BUT IT HAS TO BE AN ODD NUMBER BECAUSE THE BLUR NEEDS A CENTER
-def makeScalarField(rows, cols, randomNum, blur=5):
+def makeField(rows, cols, randomNum):
     #creates a 2d array with cols as columns and rows as rows filled with random numbers from 0 to 1 
     noise = randomNum.random((rows,cols)).astype(np.float32)
+    return noise
+
+#this function is for the rover, the scalar field determines the height of the terrain
+def makeScalarField(rows, cols, randomNum, blur=5):
+    #creates a 2d array with cols as columns and rows as rows filled with random numbers from 0 to 1 
+    noise = makeField(rows,cols,randomNum)
     #the terrain gets smooth through a gaussian blur so that the terrain is more cohessive and actually is an average of the terrain around it
-    smooth = cv2.GaussianBlur(noise,(blur,blur),0)
+    smooth = blurFunction(noise, blur)
     #makes it so the highest point is 1 and the lowest is 0 so each grid has the same scale
-    smooth = (smooth - smooth.min())/(smooth.max()-smooth.min())
+    smooth = normalizeFunction(smooth)
     #turns the table into a list in the same order as makeHexGrid() function
     return smooth.flatten()
 
 def makeVectorField(rows, cols, randomNum, blur=5):
-    #strength field represents the force of a vector
-    strength = makeScalarField(rows, cols, randomNum, blur)
-    #angle field represents the direction of a vector
-    angle = makeScalarField(rows, cols, randomNum, blur)
-    #convert to angles 
-    angle = angle * 360
-    #convert degrees into radians
-    angle = np.radians(angle)
-    #x coordinate push
-    x = np.cos(angle) * strength
-    #y coordinate push
-    y = np.sin(angle) * strength
+    xcomponentspos = makeField(rows,cols,randomNum)
+    ycomponentspos = makeField(rows,cols,randomNum)
+    #deleted the convert to angle stuff to implement professor's recommendation of using x and y components instead of angles
+    #the makescalar function only has positive values from 0-1 so that means only north and east 
+    #did this so that there can be negative values as well
+    xcomponents = xcomponentspos * randomNum.choice([-1,1],size=(rows , cols))
+    ycomponents = ycomponentspos *  randomNum.choice([-1,1],size=(rows , cols))
+    x = blurFunction(xcomponents, blur)
+    y = blurFunction(ycomponents, blur)
+    #normalize function does from 0-1 but we need negatives
+    # linearly rescale [0,1] = 1 range [-1, 1] = 2 range y=2/1 + b  y to be -1 when it is originally 0  -1= 0*2 +b b = -1
+    x= normalizeFunction(x) *2-1
+    y = normalizeFunction(y) *2-1
+    x= x.flatten()
+    y = y.flatten()
     #return 2d stack with columns so 1st column is the xs and 2nd is the ys
     return np.stack([x,y], axis= 1)
 
