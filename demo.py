@@ -30,11 +30,11 @@ def demoQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, s
   agent.episode(vehicle, 1," FINAL",.01,10)
   print("Final happened")
 
-demo = demoQlearning(prb.Drone(),5,.99,.99,.99,.99,.99, 1)
-demo = demoQlearning(prb.Drone(),10,.99,.99,.99,.99,.99,0)
-demo = demoQlearning(prb.Drone(),100,.99,.99,.99,.99,.99,0)
-demo = demoQlearning(prb.Drone(),1000,.99,.99,.99,.99,.99,0)
-demo = demoQlearning(prb.Drone(),1000,.99,.99,.99,.99,.99,0)
+demo = demoQlearning(prb.Drone(.2),5,.99,.99,.99,.99,.99, 1)
+demo = demoQlearning(prb.Drone(.2),10,.99,.99,.99,.99,.99,0)
+demo = demoQlearning(prb.Drone(.2),100,.99,.99,.99,.99,.99,0)
+demo = demoQlearning(prb.Drone(.2),1000,.99,.99,.99,.99,.99,0)
+demo = demoQlearning(prb.Drone(.2),1000,.99,.99,.99,.99,.99,0)
 
 
 
