@@ -8,11 +8,12 @@ import cv2
 
 class Vehicle:
     #create a world for any kind of vehicle when an instance of the class is created so all the other functions can work and not crash if called without having to manually create the world first
-    def __init__(self,rows=10, columns=10,seed=0, maxSteps=100):
+    def __init__(self,rows=10, columns=10,seed=0, maxSteps=100,disturbancestrength=2):
         self.rows = rows
         self.columns = columns
         self.seed = seed
         self.maxSteps =maxSteps
+        self.disturbancestrength = disturbancestrength
         #create the hex grid calling the function
         self.centers = makeHexGrid(rows,columns)
         #random number generator is created once, and there is a seed to be able to create different maps later on when wanting to test
@@ -158,6 +159,7 @@ class Rover(Vehicle):
     #the rover has a scalar field so it cannot just be added so the environment will be transformed into a slow down for the intended move, in this case 60% because it is close to 2/3 and in the worst case scenario where the height is 1 if the drover chooses max speed 3 it will still move 1
     def disturbance(self, intended):
         #max -60% but depends on the scalar disturbance (0-1) * intended 
+        #i did not add the mutliplier to the formula beacuse I want it to be able to at least move one
         calulateSlowDownFromSlope= -.60 * self.environment[self.currentIndex] * intended 
         return calulateSlowDownFromSlope
 
@@ -172,7 +174,8 @@ class Drone(Vehicle):
     #add air disturbance(vector forces acting on the drone)
     #the disturbance function is used to send the conditions to actuallyMove() function so it can add it to the intended move and get the actual move that will happen
     def disturbance(self,intended):
-        return self.environment[self.currentIndex]
+        #disturbcance will be increased as professor suggested, in some cases the snap back would cause the disturbane to not affect anything
+        return self.environment[self.currentIndex] * self.disturbancestrength
     
 
 class Boat(Vehicle):
@@ -188,7 +191,8 @@ class Boat(Vehicle):
         self.environment = combineFields(water, wind)
     #add air disturbance and water disturbance with the combined field of vectors
     def disturbance(self,intended):
-        return self.environment[self.currentIndex]
+        #now disturbance can be increased and can be used for comparisons.py
+        return self.environment[self.currentIndex] * self.disturbancestrength
 
         
     #this creates a hex grid for the simulation and takes as input how many rows are needed and how many columns
