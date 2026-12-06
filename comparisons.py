@@ -5,6 +5,7 @@ We recommend adding the ability to run a subset of the comparisons for testing p
 import problems as prb
 import algorithms as alg
 import demo as dem
+import numpy as np
 
 '''compsToRun = [0]
 
@@ -44,9 +45,9 @@ def gridsizecomp(algorithm, rows =5, columns =5):
     cumulativeRewardRover = 0
 
     for i in range(5):
-      Drone = prb.Drone(.2, rows, columns,seeds=i,maxSteps =100, disturbancestrength=2)
-      Boat = prb.Boat(.2, rows, columns,seeds=i, maxSteps =100, disturbancestrength=2)
-      Rover = prb.Rover(.2, rows, columns,seeds=i, maxSteps =100, disturbancestrength=2)
+      Drone = prb.Drone(.2, rows, columns,seed=i,maxSteps =100, disturbancestrength=2)
+      Boat = prb.Boat(.2, rows, columns,seed=i, maxSteps =100, disturbancestrength=2)
+      Rover = prb.Rover(.2, rows, columns,seed=i, maxSteps =100, disturbancestrength=2)
       demo = algorithm(Drone,500,.99,.001,.9,.995,1, 0,0)
       droneReward = Drone.totalReward
       cumulativeRewardDrone = cumulativeRewardDrone + droneReward
@@ -68,6 +69,36 @@ def gridsizecomp(algorithm, rows =5, columns =5):
     print(comparisontable)
     return comparisontable
 
+def featureWeights(rows =5,columns =5):
+    droneAllWeights = np.zeros(10)#10 features numpy array initiated
+    boatAllWeights = np.zeros(10)
+    roverAllWeights = np.zeros(10)
+
+    for i in range(5):
+      Drone = prb.Drone(.2, rows, columns,seed=i,maxSteps =100, disturbancestrength=2)
+      Boat = prb.Boat(.2, rows, columns,seed=i, maxSteps =100, disturbancestrength=2)
+      Rover = prb.Rover(.2, rows, columns,seed=i, maxSteps =100, disturbancestrength=2)
+      approxqagent=dem.demoApproxQlearning
+      demo = approxqagent(Drone,500,.99,.001,.9,.995,1, 0,0)
+      droneWeights = demo.weights
+      droneAllWeights  = droneAllWeights + droneWeights
+      demo = approxqagent(Boat,500,.99,.001,.9,.995,1, 0,0)
+      boatWeights = demo.weights
+      boatAllWeights = boatAllWeights + boatWeights
+      demo = approxqagent(Rover,500,.99,.001,.9,.995,1, 0,0)
+      roverWeights = demo.weights
+      roverAllWeights = roverAllWeights + roverWeights
+    droneAllWeights = droneAllWeights/5
+    boatAllWeights = boatAllWeights/5
+    roverAllWeights = roverAllWeights/5
+    print("Drone Reward " ,"Approximate Q-Learning ",droneAllWeights)
+    print("Boat Reward " ,  "Approximate Q-Learning ", boatAllWeights)
+    print("Rover Reward " , "Approximate Q-Learning ",roverAllWeights)
+
+    gridsizetitle = str(rows) + "x" +str(columns)
+    comparisontable = [gridsizetitle,droneAllWeights, boatAllWeights, roverAllWeights]
+    print(comparisontable)
+    return comparisontable
 
 if choice == 0:
     print("Running all comparisons:")
@@ -96,4 +127,7 @@ if choice == 1:
     allresults.append(allqresults)
     allresults.append(allaqresults)
     print(allresults)
+
+if choice ==2:
+  featureWeights(10,10)
 

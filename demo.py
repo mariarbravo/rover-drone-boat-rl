@@ -29,6 +29,8 @@ def demoQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, s
   vehicle.reset()
   agent.episode(vehicle, showfinal," FINAL - Q-LEARNING",.01,10)
   print("Final happened")
+  #be able to access information about the demo implementation
+  return agent
 
 def demoApproxQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, showtrain,showfinal):
   print("Creating agent")
@@ -40,6 +42,7 @@ def demoApproxQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpde
   vehicle.reset()
   agent.episode(vehicle, showfinal," FINAL - APPROX Q-LEARNING",.01,10)
   print("Final happened")
+  return agent
 
 if __name__=="__main__":
   demo = demoQlearning(prb.Drone(.2),1,.99,.001,.9,.995,1, 1,1)
