@@ -185,7 +185,11 @@ class ApproxQLearning:
       rewardForAction = problem.getReward()
       #observe s prime (next state), location after move
       sprime = problem.getIndex()
-      self.weights = self.calculateWeights(rewardForAction, sprime, state, qsa,maxa, xsa)
+      #there is no more rewards once the game is over 
+      if  problem.gameOver():
+        maxa = 0
+      else:
+        maxa = np.max(self.calculateALLQvals(problem, sprime))
       #S= SPRIME
       state = sprime
      
