@@ -152,7 +152,7 @@ class ApproxQLearning:
   def calculateALLQvals(self,problem, state):
     qvals = []
     for action in self.actions:
-      #xsa =  getfeaturesfuntion when i make it pass in state to calculate
+      xsa = problem.getFeatures(state,action)
       qval = self.calculateQval(xsa)
       qvals.append(qval)
 
@@ -175,6 +175,7 @@ class ApproxQLearning:
       #epsion greedy policy
       move = self.getMove(problem)
       #calculate xsa
+      xsa = problem.getFeatures(state,move)
       qsa = self.calculateQval(xsa)
       #calculate max state
       problem.actuallyMove(move)
@@ -190,6 +191,7 @@ class ApproxQLearning:
         maxa = 0
       else:
         maxa = np.max(self.calculateALLQvals(problem, sprime))
+      self.weights = self.calculateWeights(rewardForAction, sprime, state, qsa,maxa, xsa)
       #S= SPRIME
       state = sprime
      
