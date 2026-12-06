@@ -27,15 +27,24 @@ def demoQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, s
   print("TRAINED EPISODE")
   #reset the world(train already does that after each episode but after it is done trainig nothing does it for it so the last gane is over and the state is the terminal condition already)
   vehicle.reset()
-  agent.episode(vehicle, 1," FINAL",.01,10)
+  agent.episode(vehicle, 1," FINAL - Q-LEARNING",.01,10)
   print("Final happened")
 
-demo = demoQlearning(prb.Drone(.2),5,.99,.99,.99,.99,.99, 1)
-demo = demoQlearning(prb.Drone(.2),10,.99,.99,.99,.99,.99,0)
-demo = demoQlearning(prb.Drone(.2),100,.99,.99,.99,.99,.99,0)
-demo = demoQlearning(prb.Drone(.2),1000,.99,.99,.99,.99,.99,0)
-demo = demoQlearning(prb.Drone(.2),1000,.99,.99,.99,.99,.99,0)
+demo = demoQlearning(prb.Drone(.2),1,.99,.001,.9,.995,1, 1)
+demo = demoQlearning(prb.Drone(.2),500,.99,.001,.9,.995,1,0)
 
 
+def demoApproxQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, showtrain):
+  print("Creating agent")
+  agent = alg.ApproxQLearning(vehicle,10, epsilon, alpha, gamma, epsdecay, alpdecay)
+  print("Training agent")
+  agent.train(vehicle, episodes,showtrain,.00000000000000001,.00000000000001)
+  print("TRAINED EPISODE")
+  #reset the world(train already does that after each episode but after it is done trainig nothing does it for it so the last gane is over and the state is the terminal condition already)
+  vehicle.reset()
+  agent.episode(vehicle, 1," FINAL - APPROX Q-LEARNING",.01,10)
+  print("Final happened")
+demo = demoApproxQlearning(prb.Drone(.2),1,.99,.001,.9,.995,1, 1)
+demo = demoApproxQlearning(prb.Drone(.2),500,.99,.001,.9,.995,1,0)
 
 
