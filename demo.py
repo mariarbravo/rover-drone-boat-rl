@@ -19,7 +19,7 @@ algorithm and one player uses another. If your problem is snake, you might show 
 #demoGame = prb.SimulationBoat(prb.Boat(),alg.RandomAgent())
 #demoGame = prb.SimulationRover(prb.Rover(),alg.RandomAgent())
 
-def demoQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, showtrain):
+def demoQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, showtrain,showfinal):
   print("Creating agent")
   agent = alg.QLearning(vehicle, epsilon, alpha, gamma, epsdecay, alpdecay)
   print("Training agent")
@@ -27,14 +27,10 @@ def demoQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, s
   print("TRAINED EPISODE")
   #reset the world(train already does that after each episode but after it is done trainig nothing does it for it so the last gane is over and the state is the terminal condition already)
   vehicle.reset()
-  agent.episode(vehicle, 1," FINAL - Q-LEARNING",.01,10)
+  agent.episode(vehicle, showfinal," FINAL - Q-LEARNING",.01,10)
   print("Final happened")
 
-demo = demoQlearning(prb.Drone(.2),1,.99,.001,.9,.995,1, 1)
-demo = demoQlearning(prb.Drone(.2),500,.99,.001,.9,.995,1,0)
-
-
-def demoApproxQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, showtrain):
+def demoApproxQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpdecay, showtrain,showfinal):
   print("Creating agent")
   agent = alg.ApproxQLearning(vehicle,10, epsilon, alpha, gamma, epsdecay, alpdecay)
   print("Training agent")
@@ -42,9 +38,13 @@ def demoApproxQlearning(vehicle, episodes,epsilon, alpha, gamma, epsdecay, alpde
   print("TRAINED EPISODE")
   #reset the world(train already does that after each episode but after it is done trainig nothing does it for it so the last gane is over and the state is the terminal condition already)
   vehicle.reset()
-  agent.episode(vehicle, 1," FINAL - APPROX Q-LEARNING",.01,10)
+  agent.episode(vehicle, showfinal," FINAL - APPROX Q-LEARNING",.01,10)
   print("Final happened")
-demo = demoApproxQlearning(prb.Drone(.2),1,.99,.001,.9,.995,1, 1)
-demo = demoApproxQlearning(prb.Drone(.2),500,.99,.001,.9,.995,1,0)
+
+if __name__=="__main__":
+  demo = demoQlearning(prb.Drone(.2),1,.99,.001,.9,.995,1, 1,1)
+  demo = demoQlearning(prb.Drone(.2),500,.99,.001,.9,.995,1,0,1)
+  demo = demoApproxQlearning(prb.Drone(.2),1,.99,.001,.9,.995,1, 1 ,1)
+  demo = demoApproxQlearning(prb.Drone(.2),500,.99,.001,.9,.995,1,0,1)
 
 

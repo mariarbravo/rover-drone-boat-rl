@@ -4,8 +4,9 @@ We recommend adding the ability to run a subset of the comparisons for testing p
 '''
 import problems as prb
 import algorithms as alg
+import demo as dem
 
-compsToRun = [0]
+'''compsToRun = [0]
 
 if 0 in compsToRun: 
   winsZero=0
@@ -24,3 +25,75 @@ if 0 in compsToRun:
       
   print(f"P0 Wins: {winsZero}\nP1 Wins: {winsOne}\nDraws: {draws}")  
   
+'''
+print("Select which comparisons to run")
+print("Press 0 in keyboard for all")
+print("Press 1 in keyboard for Grid Size, Q-Learning vs Approximate Q-Learning")
+print("Press 2 in keyboard for Feature Weights, Approximate Q-Learning")
+print("Press 3 in keyboard for Environmental Randomness, Q-Learning vs Approximate Q-Learning")
+print("Press 4 to download a pdf with all the comparisons")
+
+print("Please enter your answer:")
+choice= int(input())
+
+# def __init__(self, movementrandomness, rows=10, columns=10,seed=0, maxSteps=100,disturbancestrength=2):
+
+def gridsizecomp(algorithm, rows =5, columns =5):
+    cumulativeRewardDrone = 0
+    cumulativeRewardBoat = 0
+    cumulativeRewardRover = 0
+
+    for i in range(5):
+      Drone = prb.Drone(.2, rows, columns,seeds=i,maxSteps =100, disturbancestrength=2)
+      Boat = prb.Boat(.2, rows, columns,seeds=i, maxSteps =100, disturbancestrength=2)
+      Rover = prb.Rover(.2, rows, columns,seeds=i, maxSteps =100, disturbancestrength=2)
+      demo = algorithm(Drone,500,.99,.001,.9,.995,1, 0,0)
+      droneReward = Drone.totalReward
+      cumulativeRewardDrone = cumulativeRewardDrone + droneReward
+      demo = algorithm(Boat,500,.99,.001,.9,.995,1, 0,0)
+      boatReward = Boat.totalReward
+      cumulativeRewardBoat = cumulativeRewardBoat + boatReward
+      demo = algorithm(Rover,500,.99,.001,.9,.995,1, 0,0)
+      roverReward = Rover.totalReward
+      cumulativeRewardRover = cumulativeRewardRover + roverReward
+    cumulativeRewardDrone = cumulativeRewardDrone/5
+    cumulativeRewardBoat = cumulativeRewardBoat/5
+    cumulativeRewardRover = cumulativeRewardRover/5
+    print("Drone Reward " , algorithm.__name__,cumulativeRewardDrone)
+    print("Boat Reward " ,  algorithm.__name__, cumulativeRewardBoat)
+    print("Rover Reward " ,  algorithm.__name__,cumulativeRewardRover)
+
+    gridsizetitle = str(rows) + "x" +str(columns)
+    comparisontable = [gridsizetitle,cumulativeRewardDrone, cumulativeRewardBoat, cumulativeRewardRover]
+    print(comparisontable)
+    return comparisontable
+
+
+if choice == 0:
+    print("Running all comparisons:")
+    print("Grid Size Comparison")
+
+if choice == 1:
+    print("Grid Size Comparison")
+    qlearning = dem.demoQlearning
+    approxqlearning = dem.demoApproxQlearning
+    allresults = []
+    allqresults = []
+    allaqresults = []
+    qresults= gridsizecomp(qlearning,5,5)
+    allqresults.append(qresults)
+    qresults =gridsizecomp(qlearning,10,10)
+    allqresults.append(qresults)
+    qresults=gridsizecomp(qlearning,20,20)
+    allqresults.append(qresults)
+    aqresults=gridsizecomp(approxqlearning,5,5)
+    allaqresults.append(aqresults)
+    aqresults=gridsizecomp(approxqlearning,10,10)
+    allaqresults.append(aqresults)
+    aqresults=gridsizecomp(approxqlearning,20,20)
+    allaqresults.append(aqresults)
+
+    allresults.append(allqresults)
+    allresults.append(allaqresults)
+    print(allresults)
+
