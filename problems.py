@@ -147,6 +147,81 @@ class Vehicle:
         return self.reward
     def getIndex(self):
         return self.currentIndex
+#feature related functions
+'''Decided functions:
+1. Bias
+2. Distance to goal
+3. Reaches goal
+4. Distance to nearest edge
+5. Speed
+6. Alignment with goal
+7. Speed × closeness to goal
+8. Speed × alignment
+9. Speed × proximity to edge
+10. Already visited
+'''
+
+def getFeatures(self, state, action):
+#1
+    bias =  1
+
+
+#2  
+    speed, angle =  action 
+    intended = self.intendedMove(speed,angle)
+    estimatepos = self.centers[state] + intended
+    distanceToGoal = np.linalg.norm(self.centers[self.goal]-estimatepos)
+    #normalize distances
+    maxdistgoal = np.max(np.linalg.norm(self.centers-self.centers[self.goal], axis = 1))
+    distanceToGoal = distanceToGoal/maxdistgoal
+
+#3
+    potentialnextstep = int(findClosestHexCenter(estimatepos, self.centers))
+    if potentialnextstep == self.goal:
+        reaches =1
+    else:
+        reaches =0
+
+#4
+    #find row and colum for the indexes
+    # index% cols tells us what colum we are on example 6 (0,1,2,3,4)(5, 6,.....) 6%5 = 1 col 1
+    # index // cols tells us rows, how many completed rows before specific index example index 5//3 = 1 (0,1,2 )(3,4,5)
+    col = potentialnextstep % self.columns
+    row = potentialnextstep // self.columns
+    #edges row 0, col 0, last row, last column
+    distanceEdge = min(row, col, self.rows-1 - row,  self.columns-1 - col)
+    #normalize
+    #the most far away you can be from edge is the center
+    maxdistanceEdge = (min(self.rows,self.columns)-1) //2
+    if maxdistanceEdge >0:
+        distanceEdge = distanceEdge/maxdistanceEdge
+
+
+
+#5
+    speedy = speed/3
+
+#6 
+#using cosine similarity formula cos-sim(A,B)=A·B‖A‖‖B‖
+    goalDirection = self.centers[self.goal]-self.centers[state]
+    alignment = np.dot(goalDirection, intended)/(np.linalg.norm(goalDirection) * np.linalg.norm(intended))
+
+#7
+    speedandclose = (1-distanceToGoal) * speedy
+
+#8
+    speedalign = speedy * alignment
+
+#9
+    speededge = speedy * (1-distanceEdge)
+
+#10
+    if potentialnextstep in self.path:
+        visited = 1
+    else: 
+        visited =0
+
+    return np.array([bias,distanceToGoal,reaches,distanceEdge,speedy,alignment,speedandclose,speedalign,speededge,visited])
 
 #types of vehicles
 
@@ -312,4 +387,3 @@ def SimulationRover(rover, agent):
         agentMove = agent.getMove(rover)
         rover.actuallyMove(agentMove)
         rover.showWorld()
-
