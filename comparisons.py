@@ -201,11 +201,36 @@ if choice == 0 or choice == 1 or choice ==5:
       budgallqresults.append([ep,*budgqresults])
 
     for ep in [10,50,100,200,500,5000]:
+      budgqresults= gridsizecomp(qlearning,0,40,40,ep)
+      budgallqresults.append([ep,*budgqresults])
+
+
+    for ep in [10,50,100,200,500,5000]:
       budgaqresults= gridsizecomp(approxqlearning,0,10,10,ep)
+      budgallaqresults.append([ep,*budgaqresults])
+
+    for ep in [10,50,100,200,500,5000]:
+      budgaqresults= gridsizecomp(approxqlearning,0,40,40,ep)
       budgallaqresults.append([ep,*budgaqresults])
 
     budgallresults.append(budgallqresults)
     budgallresults.append(budgallaqresults)
+
+
+    print(budgallresults)
+    #delete
+if choice ==7:
+    print("Budget Training Comparison") 
+    approxqlearning = dem.demoApproxQlearning
+    budgallresults = []
+    budgallaqresults = []
+
+    for ep in [10,50,100,200,500,5000]:
+      budgaqresults= gridsizecomp(approxqlearning,0,40,40,ep)
+      budgallaqresults.append([ep,*budgaqresults])
+
+    budgallresults.append(budgallaqresults)
+
 
     print(budgallresults)
 if choice ==2:
@@ -236,7 +261,10 @@ if choice == 4:
 if choice ==5:
    createcsv(budgallqresults,headersbudg,"BudgetCapComparisonQL.csv")
    createcsv(budgallaqresults,headersbudg,"BudgetCapComparisonAQL.csv")
-
+   #delete
+if choice ==7:
+   headersbudg = ["Episodes","Grid Size","Randomness","Drone","Boat","Rover"]
+   createcsv(budgallaqresults,headersbudg,"BudgetCapComparisonAQLdelete40x40.csv")
 if choice  == 0:
    headers = ["Grid Size","Randomness","Drone","Boat","Rover"]
    createcsv(allqresults,headers, "GridSizeQL.csv")
