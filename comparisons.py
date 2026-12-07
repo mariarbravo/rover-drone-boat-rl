@@ -218,35 +218,21 @@ if choice == 0 or choice == 1 or choice ==5:
 
 
     print(budgallresults)
-    #delete
-if choice ==7:
-    print("Budget Training Comparison") 
-    approxqlearning = dem.demoApproxQlearning
-    budgallresults = []
-    budgallaqresults = []
 
-    for ep in [10,50,100,200,500,5000]:
-      budgaqresults= gridsizecomp(approxqlearning,0,40,40,ep)
-      budgallaqresults.append([ep,*budgaqresults])
-
-    budgallresults.append(budgallaqresults)
-
-
-    print(budgallresults)
 if choice ==2:
    headers = ["Grid Size","Randomness","Drone","Boat","Rover"]
    createcsv(allqresults,headers, "GridSizeQL.csv")
    createcsv(allaqresults,headers, "GridSizeAQL.csv")
 
 if choice == 3:
-   headersfeatrues = ["Vehicle","1. Bias","2. Goal Distance","3. Reaches","4. Nearest edge","5. Speed","6. Alignment with goal","7. Speed × closeness to goal","8. Speed × alignment","9. Speed × proximity to edge","10. Already visited"]
+   headersfeatrues = ["Vehicle","1. Bias","2. Goal Distance","3. Reaches","4. Nearest edge","5. Speed","6. Alignment with goal","7. Speed x closeness to goal","8. Speed x alignment","9. Speed x proximity to edge","10. Already visited"]
    
    createcsv(weightResults,headersfeatrues, "FeatureWeights.csv")
 
 
 if choice == 4:
    headers = ["Grid Size","Randomness","Drone","Boat","Rover"]   
-   headersfeatrues = ["Vehicle","1. Bias","2. Goal Distance","3. Reaches","4. Nearest edge","5. Speed","6. Alignment with goal","7. Speed × closeness to goal","8. Speed × alignment","9. Speed × proximity to edge","10. Already visited"]
+   headersfeatrues = ["Vehicle","1. Bias","2. Goal Distance","3. Reaches","4. Nearest edge","5. Speed","6. Alignment with goal","7. Speed x closeness to goal","8. Speed x alignment","9. Speed x proximity to edge","10. Already visited"]
    
    featuresrand0 = randomnessaqfeatures[0]
    featuresrand02 = randomnessaqfeatures[1]
@@ -261,17 +247,14 @@ if choice == 4:
 if choice ==5:
    createcsv(budgallqresults,headersbudg,"BudgetCapComparisonQL.csv")
    createcsv(budgallaqresults,headersbudg,"BudgetCapComparisonAQL.csv")
-   #delete
-if choice ==7:
-   headersbudg = ["Episodes","Grid Size","Randomness","Drone","Boat","Rover"]
-   createcsv(budgallaqresults,headersbudg,"BudgetCapComparisonAQLdelete40x40.csv")
+
 if choice  == 0:
    headers = ["Grid Size","Randomness","Drone","Boat","Rover"]
    createcsv(allqresults,headers, "GridSizeQL.csv")
 
    createcsv(allaqresults,headers, "GridSizeAQL.csv")
 
-   headersfeatrues = ["Vehicle","1. Bias","2. Goal Distance","3. Reaches","4. Nearest edge","5. Speed","6. Alignment with goal","7. Speed × closeness to goal","8. Speed × alignment","9. Speed × proximity to edge","10. Already visited"]
+   headersfeatrues = ["Vehicle","1. Bias","2. Goal Distance","3. Reaches","4. Nearest edge","5. Speed","6. Alignment with goal","7. Speed x closeness to goal","8. Speed x alignment","9. Speed x proximity to edge","10. Already visited"]
    
    createcsv(weightResults,headersfeatrues, "FeatureWeights.csv")
 
